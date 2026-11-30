@@ -88,3 +88,17 @@ def test_find_today_folder_returns_none_when_absent(tmp_path):
     (tmp_path / "2026-11-30_x").mkdir()
     assert find_today_folder(tmp_path, date(2026, 12, 1)) is None
     assert find_today_folder(tmp_path / "missing", date(2026, 12, 1)) is None
+
+
+def test_cloud_task_example_passes_validation(tmp_path):
+    """클라우드 지침서 변경안에 적힌 post.json 예시가 실제로 읽히고 검증을 통과해야 한다."""
+    import re
+    from pathlib import Path
+
+    doc = Path(__file__).resolve().parents[2] / "docs" / "superpowers" / "cloud-task-changes.md"
+    m = re.search(r"```json\n(.*?)\n```", doc.read_text(encoding="utf-8"), re.S)
+    assert m, "변경안에 ```json 예시 블록이 있어야 합니다"
+    folder = tmp_path / "2026-12-01_아이랑 나들이"
+    folder.mkdir()
+    (folder / "post.json").write_text(m.group(1), encoding="utf-8")
+    assert validate_post(load_post(folder), ["secret-co"]) == []
