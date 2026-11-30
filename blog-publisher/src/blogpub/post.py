@@ -32,6 +32,12 @@ def load_post(folder: Path) -> Post:
     missing = [k for k in _FIELDS if k not in data]
     if missing:
         raise PostError(f"post.json에 없는 항목: {', '.join(missing)}")
+    for key in ("date", "category", "title", "body", "image_prompt"):
+        if not isinstance(data[key], str):
+            raise PostError(f"post.json의 {key} 는 문자열이어야 합니다")
+    tags = data["hashtags"]
+    if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+        raise PostError("post.json의 hashtags 는 문자열 목록이어야 합니다")
     return Post(
         date=data["date"],
         category=data["category"],
@@ -51,7 +57,7 @@ def validate_post(post: Post, forbidden_terms: list[str]) -> list[str]:
         problems.append("제목이 비어 있습니다")
     if not post.body.strip():
         problems.append("본문이 비어 있습니다")
-    text = "\n".join([post.title, post.body, " ".join(post.hashtags)])
+    text = "\n".join([post.title, post.body, " ".join(post.hashtags), post.image_prompt])
     for marker in PLACEHOLDER_MARKERS:
         if marker in text:
             problems.append(f"자리표시 문구가 남아 있습니다: {marker}")

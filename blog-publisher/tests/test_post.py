@@ -102,3 +102,18 @@ def test_cloud_task_example_passes_validation(tmp_path):
     folder.mkdir()
     (folder / "post.json").write_text(m.group(1), encoding="utf-8")
     assert validate_post(load_post(folder), ["secret-co"]) == []
+
+
+def test_load_post_rejects_null_title(tmp_path):
+    with pytest.raises(PostError):
+        load_post(make(tmp_path, title=None))
+
+
+def test_load_post_rejects_string_hashtags(tmp_path):
+    with pytest.raises(PostError):
+        load_post(make(tmp_path, hashtags="#a #b"))
+
+
+def test_validate_checks_image_prompt_for_forbidden_terms(tmp_path):
+    p = load_post(make(tmp_path, image_prompt="secret-co building"))
+    assert validate_post(p, ["secret-co"])

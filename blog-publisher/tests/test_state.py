@@ -1,6 +1,6 @@
 from datetime import date
 
-from blogpub.state import is_done, is_publish_day, mark_done
+from blogpub.state import is_done, is_publish_day, mark_attempted, mark_done, was_attempted
 
 
 def test_is_publish_day_weekdays_true():
@@ -24,3 +24,10 @@ def test_mark_done_creates_state_dir(tmp_path):
     target = tmp_path / "nested" / "state"
     mark_done(target, "f", "published")
     assert is_done(target, "f") is True
+
+
+def test_attempted_roundtrip_is_separate_from_done(tmp_path):
+    assert was_attempted(tmp_path, "f") is False
+    mark_attempted(tmp_path, "f")
+    assert was_attempted(tmp_path, "f") is True
+    assert is_done(tmp_path, "f") is False

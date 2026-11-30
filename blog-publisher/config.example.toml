@@ -10,4 +10,5 @@ mail_to = "you@example.com"
 mail_from = "you@example.com"
 smtp_host = "smtp.gmail.com"
 smtp_port = 465
+folder_wait_seconds = 600           # 아침에 PC가 깨어난 직후 드라이브 동기화를 기다리는 최대 시간(초)
 # SMTP 비밀번호는 환경변수 BLOGPUB_SMTP_PASSWORD 로 설정

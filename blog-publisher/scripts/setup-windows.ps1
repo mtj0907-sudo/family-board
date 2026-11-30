@@ -1,4 +1,4 @@
-# 한 번만 실행합니다. PowerShell 에서: .\scripts\setup-windows.ps1
+﻿# 한 번만 실행합니다. PowerShell 에서: .\scripts\setup-windows.ps1
 param([string]$Config = "")
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path "$PSScriptRoot\..").Path

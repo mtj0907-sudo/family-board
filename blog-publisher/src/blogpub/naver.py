@@ -23,6 +23,8 @@ SELECTORS = {  # UNVERIFIED — PC 검증 때 조정
     "save_button": "button:has-text('저장')",
     "publish_button": "button:has-text('발행')",
     "ai_label": "label:has-text('AI 활용')",
+    "resume_marker": "text=작성 중인 글",  # 이전에 중단된 글을 이어 쓰겠냐는 알림
+    "resume_decline": "button:has-text('취소')",
     "saved_toast": "text=/저장(되었|했)습니다/",  # 임시저장 완료 알림 문구
     "login_marker": "input#id, form#frmNIDLogin",
     "captcha_marker": "text=자동입력 방지",
@@ -71,6 +73,13 @@ def _check_login(page) -> None:
         raise LoginRequired("캡차/추가 인증이 필요합니다")
 
 
+def _decline_resume_prompt(page, root) -> None:
+    """이전 실행이 중간에 끊겼다면 에디터가 이어쓰기를 묻는다. 항상 거절해 새 글로 시작한다."""
+    if root.locator(SELECTORS["resume_marker"]).count():
+        root.locator(SELECTORS["resume_decline"]).first.click()
+        page.wait_for_timeout(500)
+
+
 def login_interactive(profile_dir: Path, blog_id: str) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -97,6 +106,7 @@ def publish(post: Post, image: Path | None, mode: str, profile_dir: Path, blog_i
             page.wait_for_timeout(2000)
             _check_login(page)
             root = _root(page)
+            _decline_resume_prompt(page, root)
 
             root.locator(SELECTORS["category_button"]).first.click()
             root.get_by_text(post.category, exact=True).first.click()
