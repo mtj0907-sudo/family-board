@@ -1,0 +1,13 @@
+# 복사해서 config.local.toml 로 만들고 값을 채웁니다. (config.local.toml 은 커밋 금지)
+mode = "draft"                      # draft(임시저장) | publish(발행)
+drive_dir = "~/Google Drive/blog-posts"
+state_dir = "~/blogpub/state"
+profile_dir = "~/blogpub/profile"
+out_dir = "~/blogpub/out"
+blog_id = "dad-on-wheels"
+forbidden_terms = []                # 본문에 있으면 발행을 막을 문자열(회사 도메인 등). 로컬 파일에만 적을 것
+mail_to = "you@example.com"
+mail_from = "you@example.com"
+smtp_host = "smtp.gmail.com"
+smtp_port = 465
+# SMTP 비밀번호는 환경변수 BLOGPUB_SMTP_PASSWORD 로 설정
