@@ -2,7 +2,7 @@
 name = "blogpub"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["requests", "playwright"]
+dependencies = ["requests", "playwright", "tzdata"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
